@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finaliser la commande - Les as du macaron</title>
+</head>
+
+<body style="background-color: rgb(166, 212, 216);">
+
+    <h1>Finaliser la commande</h1>
+
+    <p>Veuillez remplir les informations de livraison.</p>
+
+    <form id="commande">
+
+        <label>Adresse e-mail</label>
+        <input
+            type="email"
+            name="email"
+            placeholder="Votre adresse e-mail"
+            required
+        >
+        <br><br>
+
+        <label>Adresse de livraison</label>
+        <input
+            type="text"
+            name="adresse"
+            placeholder="Votre adresse de livraison"
+            required
+        >
+        <br><br>
+
+        <label>Nombre de boîtes de macarons</label>
+        <input
+            type="number"
+            name="nombre_boites"
+            min="1"
+            step="1"
+            placeholder="Ex : 2"
+            required
+        >
+        <br><br>
+
+        <button type="submit" id="bouton">
+            Envoyer ma commande
+        </button>
+
+    </form>
+
+    <!-- Connexion à EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+
+    <script>
+
+        // Initialisation EmailJS
+        emailjs.init({
+            publicKey: "VAWp8VunqDVM3OY5h"
+        });
+
+        // Envoi de la commande
+        document.getElementById("commande")
+        .addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            const bouton = document.getElementById("bouton");
+
+            bouton.disabled = true;
+            bouton.textContent = "Envoi en cours...";
+
+            try {
+
+                await emailjs.sendForm(
+                    "service_macaron",
+                    "template_qgzkxbo",
+                    this
+                );
+
+                alert("Votre commande a été envoyée avec succès !");
+
+                this.reset();
+
+            } catch (error) {
+
+                alert("Une erreur est survenue. Veuillez réessayer.");
+
+                console.error("Erreur EmailJS :", error);
+
+            } finally {
+
+                bouton.disabled = false;
+                bouton.textContent = "Envoyer ma commande";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
